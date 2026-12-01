@@ -23,7 +23,12 @@ const Navbar = () => {
   return (
     <div className="ml-5 mr-5 ">
       {/* LOGO */}
-      <Image className="mx-auto" src={Logo} alt="icone-guitare" />
+      <Image
+        className="mx-auto"
+        src={Logo}
+        alt="Adrien Savary Freestone – Handmade guitars & lutes"
+        priority
+      />
 
       {/* MENU */}
       <Disclosure

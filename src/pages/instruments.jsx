@@ -3,9 +3,19 @@ import WebsiteLayout from "@/layouts/WebsiteLayout";
 import CardInstrument from "@/components/CardInstrument/CardInstrument";
 import data from "../json/data.json";
 
+const seo = {
+  title: "Classical & Romantic Guitar Models",
+  description:
+    "Handmade guitar models by Adrien Savary-Freestone: classical guitars after past masters Torres, Arias, García and Bouchet, and a romantic guitar after Lacote.",
+  path: "/instruments",
+};
+
 const instruments = () => {
   return (
-    <WebsiteLayout>
+    <WebsiteLayout seo={seo}>
+      <h1 className="text-3xl text-color-secondary text-center mt-5 font-bold">
+        Instruments
+      </h1>
       <h2 className="text-2xl text-black text-center m-5 p-5 border-b-1 border-black font-bold">
         Classical Guitars - Past Masters models
       </h2>

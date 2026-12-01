@@ -4,17 +4,28 @@ import ImageForDescription2 from "../assets/Adrien Savary 2.jpg";
 import WebsiteLayout from "@/layouts/WebsiteLayout";
 import Image from "next/image";
 
+const seo = {
+  title: "About the Luthier",
+  description:
+    "Luthier Adrien Savary-Freestone trained in Paris, Newark (UK) and Puurs (Belgium). Third Prize at the Antonio Marin Montero competition, Granada 2022.",
+  path: "/about",
+};
+
 const about = () => {
   return (
-    <WebsiteLayout>
+    <WebsiteLayout seo={seo}>
       <div className=" container-image-home 2xl:w-40vw xl:w-70vw sm:w-70vw ">
+        <h1 className="text-2xl font-bold text-center text-color-secondary m-5">
+          About Adrien Savary-Freestone
+        </h1>
         <div className="container-image ">
           <Image
             className="border-1 border-black shadow w-100%"
             src={ImageForDescription1}
-            alt="Guitar Image Home"
+            alt="Luthier Adrien Savary-Freestone at work in his guitar-making workshop in Vincennes"
             width={1000}
             height={1000}
+            priority
           />
         </div>
         <div className=" lg:p-8 md:p-4 sm:p-4 p-4">
@@ -56,7 +67,7 @@ const about = () => {
           <Image
             className="border-1 border-black shadow w-100% mt-5"
             src={ImageForDescription2}
-            alt="Guitar Image Home"
+            alt="Adrien Savary-Freestone on stage at the Antonio Marin Montero guitar making competition in Granada"
             width={1000}
             height={1000}
           />

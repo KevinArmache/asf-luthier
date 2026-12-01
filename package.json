@@ -2,11 +2,13 @@
   "name": "asf-luthier",
   "version": "0.1.0",
   "private": true,
+  "author": "Kevin Armache (https://github.com/KevinArmache)",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "export": "next build && next export",
-    "start": "next start",
+    "dev": "node scripts/next.js dev",
+    "prebuild": "node scripts/generate-sitemap.mjs",
+    "build": "node scripts/next.js build",
+    "export": "node scripts/generate-sitemap.mjs && node scripts/next.js build && node scripts/next.js export",
+    "start": "node scripts/next.js start",
     "lint": "next lint"
   },
   "dependencies": {

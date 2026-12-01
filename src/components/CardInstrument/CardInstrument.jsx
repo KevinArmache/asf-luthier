@@ -17,7 +17,7 @@ const CardInstrument = ({ id, name, cover }) => {
           <Image
             className="rounded-t-lg w-100% mt-5"
             src={cover}
-            alt="Guitar Modele"
+            alt={`${name} model guitar by luthier Adrien Savary-Freestone`}
             width={300}
             height={300}
           />
@@ -29,15 +29,16 @@ const CardInstrument = ({ id, name, cover }) => {
             }}
             as={`/models/${id}`}
           >
-            <h5 className="mb-2 text-center text-2xl font-bold tracking-tight text-color-secondary">
+            <h3 className="mb-2 text-center text-2xl font-bold tracking-tight text-color-secondary">
               {name}
-            </h5>
+            </h3>
           </Link>
           <Link
             href={{
               pathname: `/models/${id}`,
             }}
             as={`/models/${id}`}
+            aria-label={`See the ${name} model`}
             className="inline-flex items-center px-3 py-2 transition-all hover:border-color-secondary text-sm hover:bg-color-secondary hover:text-white font-medium text-center text-color-secondary bg-transparent  border-1 border-black focus:ring-4 focus:outline-none"
           >
             <Icon icon="line-md:arrow-small-right" width="25" height="25" />

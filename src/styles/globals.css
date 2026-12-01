@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Assistant&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap");
+/* Google Fonts (Assistant, EB Garamond) are loaded in src/pages/_document.jsx */
 .font-assistant {
   font-family: "Assistant", sans-serif !important;
 }

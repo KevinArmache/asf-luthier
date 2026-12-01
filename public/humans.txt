@@ -1,0 +1,13 @@
+/* TEAM */
+Luthier: Adrien Savary-Freestone
+Location: Vincennes, France
+Instagram: https://www.instagram.com/asf_luthier/
+
+Web Developer: Kevin Armache
+Role: Design & development of this website
+GitHub: https://github.com/KevinArmache
+
+/* SITE */
+Language: English
+Standards: HTML5, CSS3, JavaScript
+Components: Next.js, React, Tailwind CSS

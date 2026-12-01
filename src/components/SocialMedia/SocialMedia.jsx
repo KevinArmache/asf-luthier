@@ -71,7 +71,7 @@ const SocialMedia = () => {
         <span className="border-1 w-0.5 border-black"></span>
       </div>
       <div className="py-5">
-        <a href="https://www.instagram.com/asf_luthier/">
+        <a href="https://www.instagram.com/asf_luthier/" aria-label="Instagram – asf_luthier" rel="me">
           <Icon
             className=" h-7 w-auto block mx-auto"
             icon="line-md:instagram"
@@ -81,7 +81,7 @@ const SocialMedia = () => {
           />
         </a>
         <br />
-        <a href="https://www.facebook.com/asf.luthier/?_rdc=2&_rdr">
+        <a href="https://www.facebook.com/asf.luthier/" aria-label="Facebook – asf.luthier" rel="me">
           <Icon
             className="h-7 w-auto block mx-auto"
             icon="line-md:facebook"
@@ -92,7 +92,7 @@ const SocialMedia = () => {
         </a>
         <div className="icon-hidden">
           <br />
-          <a href="mailto:savary.adrien@gmail.com">
+          <a href="mailto:savary.adrien@gmail.com" aria-label="Email Adrien Savary-Freestone">
             <Icon
               className="h-7 w-auto block mx-auto"
               icon="line-md:email"
@@ -102,7 +102,7 @@ const SocialMedia = () => {
             />
           </a>
           <br />
-          <a href="tel:+33785392044">
+          <a href="tel:+33785392044" aria-label="Call Adrien Savary-Freestone">
             <Icon
               className="h-8 ml-1 w-100% block mx-auto"
               icon="line-md:account-add"

@@ -3,15 +3,47 @@ import { useRouter } from "next/router";
 import WebsiteLayout from "@/layouts/WebsiteLayout";
 import Image from "next/image";
 import modelsList from "../../json/data.json";
+import { absoluteUrl } from "@/config/site";
+
+const truncate = (text, max = 160) => {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return `${clean.slice(0, clean.lastIndexOf(" ", max - 1))}…`;
+};
+
+const buildSeo = (model) => {
+  const type = model.categorie === "Romantic Guitar" ? "romantic" : "classical";
+  const path = `/models/${model.id}`;
+  return {
+    title: `${model.name} Model – Handmade ${type === "romantic" ? "Romantic" : "Classical"} Guitar`,
+    description: truncate(
+      `Handmade ${type} guitar by luthier Adrien Savary-Freestone. ${model.description}`
+    ),
+    path,
+    image: model.cover,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Instruments", item: absoluteUrl("/instruments") },
+        { "@type": "ListItem", position: 3, name: `${model.name} model`, item: absoluteUrl(path) },
+      ],
+    },
+  };
+};
 
 const id = ({ model }) => {
   const router = useRouter();
   if (router.isFallback) {
-    return <h1>Loading</h1>;
+    return <p>Loading</p>;
   }
 
+  const imageAlt = (n) =>
+    `${model.name} model guitar by luthier Adrien Savary-Freestone – photo ${n}`;
+
   return (
-    <WebsiteLayout>
+    <WebsiteLayout seo={buildSeo(model)}>
       <section className="gallery border-l-2 border-r-2 border-black">
         <br />
         <div className="gallery__item">
@@ -24,10 +56,11 @@ const id = ({ model }) => {
           />
           <Image
             src={model.cover}
-            alt="guitare-picture"
+            alt={imageAlt(1)}
             width={500}
             height={500}
             className="gallery__img rounded-t-lg mt-5"
+            priority
           />
           {/* <label htmlFor={`img-0`} className="gallery__thumb">
             <Image
@@ -51,14 +84,14 @@ const id = ({ model }) => {
               <Image
                 className="gallery__img rounded-t-lg mt-5"
                 src={image.src}
-                alt="guitare-picture"
+                alt={imageAlt(image.id)}
                 width={500}
                 height={500}
               />
               <label htmlFor={`img-${image.id}`} className="gallery__thumb">
                 <Image
                   src={image.src}
-                  alt="miniature-guitare"
+                  alt={`${model.name} model – thumbnail ${image.id}`}
                   width={100}
                   height={100}
                 />
@@ -68,9 +101,9 @@ const id = ({ model }) => {
         })}
       </section>
       {/* DETAILs */}
-      <h2 className="text-2xl text-color-secondary m-5 p-5 border-b-1 border-black font-bold">
+      <h1 className="text-2xl text-color-secondary m-5 p-5 border-b-1 border-black font-bold">
         {model.name}
-      </h2>
+      </h1>
       <h3 className="text-xl font-bold text-color-secondary">Categorie</h3>
       <span className="text-color-secondary text-lg">{model.categorie}</span>
       <h3 className="text-xl font-bold text-color-secondary ">Description</h3>

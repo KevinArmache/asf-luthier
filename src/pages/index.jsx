@@ -1,25 +1,32 @@
 import Image from "next/image";
-import { Inter } from "next/font/google";
 import Guitar from "../assets/Adrien_Garcia_montage.jpg";
 import WebsiteLayout from "@/layouts/WebsiteLayout";
-const inter = Inter({ subsets: ["latin"] });
-import Loader from "@/components/Loader/Loader";
+
+const seo = {
+  description:
+    "Luthier Adrien Savary-Freestone builds handmade classical and romantic guitars in Vincennes, near Paris, following the Spanish and French traditions.",
+  path: "/",
+};
+
 export default function Home() {
   return (
     <>
-      {/* <Loader /> */}
-      <WebsiteLayout>
+      <WebsiteLayout seo={seo}>
         <div className="layout container-image-home 2xl:w-40vw xl:w-50vw sm:w-50vw ">
           <div className="container-image ">
             <Image
               className="border-1 border-black shadow w-100%"
               src={Guitar}
-              alt="Guitar Image Home"
+              alt="García model classical guitar handmade by luthier Adrien Savary-Freestone: front, back and headstock"
               width={500}
               height={500}
+              priority
             />
           </div>
           <div className=" lg:p-8 md:p-4 sm:p-4 p-4   font-normal">
+            <h1 className="text-2xl font-bold text-center text-color-secondary mb-4">
+              Adrien Savary-Freestone, Luthier in Vincennes
+            </h1>
             <p className="text-xl text-color-secondary lg:text-20px md:text-20px sm:text-16px text-18px text-center">
               I have been passionnate about music ever since I was very young.
               After studying cabinet-making and instrument building for nine
